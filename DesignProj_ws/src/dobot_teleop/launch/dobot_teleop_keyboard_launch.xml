@@ -1,0 +1,23 @@
+<launch>
+    <node
+        pkg="dobot_teleop"
+        exec="keyboard_teleop_node"
+        name="keyboard_teleop_node"
+        output="screen" />
+    <node
+        pkg="robot_state_publisher"
+        exec="robot_state_publisher"
+        name="robot_state_publisher"
+        output="screen">
+        <param
+            name="robot_description"
+            value="$(command 'xacro $(find-pkg-share dobot_teleop)/urdf/dobot.urdf.xacro')" />
+    </node>
+    <node
+        pkg="rviz2"
+        exec="rviz2"
+        name="rviz2"
+        output="screen"
+        args="-d $(find-pkg-share dobot_teleop)/config/dobot.rviz" />
+
+</launch>

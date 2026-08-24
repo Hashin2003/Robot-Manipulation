@@ -1,0 +1,204 @@
+<?xml version="1.0"?>
+<!DOCTYPE xml>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dobot">
+
+  <!-- ================= MATERIALS ================= -->
+
+  <material name="grey">
+    <color rgba="0.55 0.55 0.55 1.0"/>
+  </material>
+
+  <material name="white">
+    <color rgba="0.92 0.92 0.92 1.0"/>
+  </material>
+
+  <material name="dark">
+    <color rgba="0.20 0.20 0.20 1.0"/>
+  </material>
+
+  <material name="yellow">
+    <color rgba="1.00 0.85 0.00 1.0"/>
+  </material>
+
+  <!-- ================= LINKS ================= -->
+
+  <link name="world"/>
+
+  <link name="base_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_teleop/meshes/dae/magicianBase.dae"/>
+      </geometry>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_teleop/meshes/dae/magicianBase.dae"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="link1">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_teleop/meshes/dae/magicianLink1.dae"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_teleop/meshes/dae/magicianLink1.dae"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="link2">
+    <visual>
+      <origin rpy="0 -0.349065850399 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_teleop/meshes/dae/magicianLink2.dae"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin rpy="0 -0.349065850399 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://dobot_teleop/meshes/dae/magicianLink2.dae"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="link3">
+    <visual>
+      <origin rpy="0 -0.471238898038 0"
+              xyz="0.0164523613597 0 -0.133993730472"/>
+      <geometry>
+        <mesh filename="package://dobot_teleop/meshes/dae/magicianLink3.dae"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin rpy="0 -0.471238898038 0"
+              xyz="0.0164523613597 0 -0.133993730472"/>
+      <geometry>
+        <mesh filename="package://dobot_teleop/meshes/dae/magicianLink3.dae"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="comp1"/>
+
+  <link name="link4">
+    <visual>
+      <origin rpy="0 0 0"
+              xyz="-0.177150678405 0 -0.0585951072678"/>
+      <geometry>
+        <mesh filename="package://dobot_teleop/meshes/dae/magicianLink4.dae"/>
+      </geometry>
+      <material name="dark"/>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0"
+              xyz="-0.177150678405 0 -0.0585951072678"/>
+      <geometry>
+        <mesh filename="package://dobot_teleop/meshes/dae/magicianLink4.dae"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="ee">
+    <visual>
+      <origin rpy="0 0 0"
+              xyz="-0.237150678405 0 -0.0585951072678"/>
+      <geometry>
+        <mesh filename="package://dobot_teleop/meshes/dae/magicianSuctionCup.dae"/>
+      </geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0"
+              xyz="-0.237150678405 0 -0.0585951072678"/>
+      <geometry>
+        <mesh filename="package://dobot_teleop/meshes/dae/magicianSuctionCup.dae"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ================= JOINTS ================= -->
+
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child  link="base_link"/>
+  </joint>
+
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child  link="link1"/>
+    <origin rpy="0 0 0" xyz="0 0 0.0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079632679"
+           upper="1.57079632679"
+           effort="10" velocity="2"/>
+  </joint>
+
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child  link="link2"/>
+    <origin rpy="0 0 0" xyz="0 0 0.0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0"
+           upper="1.4835298642"
+           effort="10" velocity="2"/>
+  </joint>
+
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child  link="link3"/>
+    <origin rpy="0 0 0" xyz="0 0.0 0.135"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.174532925199"
+           upper="1.57079632679"
+           effort="10" velocity="2"/>
+  </joint>
+
+  <!-- COMPENSATION JOINT — mimics joint2 counter-rotating -->
+  <joint name="joint_comp2" type="revolute">
+    <parent link="link3"/>
+    <child  link="comp1"/>
+    <origin rpy="0 0 0" xyz="0.147 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14159265359"
+           upper="3.14159265359"
+           effort="10" velocity="2"/>
+    <mimic joint="joint2" multiplier="-1" offset="0"/>
+  </joint>
+
+  <!-- COMPENSATION JOINT — mimics joint3 counter-rotating -->
+  <joint name="joint_comp3" type="revolute">
+    <parent link="comp1"/>
+    <child  link="link4"/>
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14159265359"
+           upper="3.14159265359"
+           effort="10" velocity="2"/>
+    <mimic joint="joint3" multiplier="-1" offset="0"/>
+  </joint>
+
+  <!-- WRIST ROTATION renamed joint5 → joint4 -->
+  <joint name="joint4" type="revolute">
+    <parent link="link4"/>
+    <child  link="ee"/>
+    <origin rpy="0 0 0" xyz="0.06 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-6.28318530718"
+           upper="6.28318530718"
+           effort="10" velocity="2"/>
+  </joint>
+
+</robot>

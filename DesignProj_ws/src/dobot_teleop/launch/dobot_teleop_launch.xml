@@ -1,0 +1,10 @@
+<launch>
+    <executable
+        cmd="python3 /home/dobot/DesignProj_ws/src/dobot_teleop/dobot_server.py"
+        name="dobot_server"
+        output="screen" />
+    <node pkg="dobot_teleop"
+          exec="dobot_control_node"
+          name="dobot_control_node"
+          output="screen" />
+</launch>
